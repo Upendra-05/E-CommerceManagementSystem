@@ -1,0 +1,46 @@
+package mypackage.controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import  mypackage.entity.Admin;
+import  mypackage.service.AdminService;
+
+@RestController
+@RequestMapping("/admin")
+public class AdminController 
+{
+    @Autowired
+    private AdminService adminService;
+
+    @PostMapping("/save")
+    public Admin saveAdmin(@RequestBody Admin admin) 
+    {
+        return adminService.saveAdmin(admin);
+    }
+
+    @GetMapping
+    public List<Admin> getAllAdmins() 
+    {
+        return adminService.getAllAdmins();
+    }
+
+    @GetMapping("/{id}")
+    public Admin getAdminById(@PathVariable Long id) 
+    {
+        return adminService.getAdminById(id);
+    }
+
+    @PostMapping("/login")
+    public Admin login(@RequestBody Admin admin) 
+    {
+        return adminService.login(admin.getEmail());
+    }
+}
